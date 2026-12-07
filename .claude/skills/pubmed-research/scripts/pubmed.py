@@ -815,7 +815,7 @@ def _pmc_efetch_fulltext(pmcid: str) -> Dict[str, Any]:
         "source": "pmc",
         "contentFormat": "jats-text",
         "pmcid": pmcid,
-        "sourceUrl": f"https://www.ncbi.nlm.nih.gov/pmc/articles/{pmcid}/",
+        "sourceUrl": f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/",
         "sections": sections,
         "references": references,
     }

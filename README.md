@@ -3,7 +3,7 @@
 # pubmed-research-skill
 
 PubMed の文献検索・取得・CSV 出力を 高度にこなす(自分で言っていくスタイル)
-[Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) です。
+[Agent Skill](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) です。
 
 - 例えば、「〇〇に関するRCT論文を2020年以降で50件探して、引用文献付きのレポートにして/ 使用した検索式もレポートに含めて / 使用した文献リストをCSV でも用意して」などと頼めば、AI が PubMed を検索し、抄録や全文が取得できるものはその全文も取得したうえで、レポートと文献リストを作成してくれます。
 - PubMedの検索には、語の掛け合わせやMeSHの使用、期間の指定、文献種類の指定、検索フィールドの限定、などの人力で検索式を作成する際の各種のテクニックが使用されます。主題の内容や検索の結果、シソーラス辞書を踏まえて、MeSHに依存しすぎないよう(索引有無に左右されすぎないよう)、各種の検索テクニックを掛け合わせます。
@@ -56,13 +56,14 @@ pip install -r .claude/skills/pubmed-research/requirements.txt
 
 ## 設定（任意）
 
-そのままでも動きますが、速度を上げたい場合や全文取得を強化したい場合は、`.env.example` を コピーして`.env` に変更したうえで、以下の設定をします。
+そのままでも動きますが、速度を上げたい場合や全文取得・関連論文検索を強化したい場合は、`.env.example` を コピーして`.env` に変更したうえで、以下の設定をします。
 
 なお、`.env` に情報を記入した状態でこの skill のコピーを他の人に渡したりしないでください。(あなた専用の設定が他の人にも使用されてしまいます。)
 
 - `NCBI_API_KEY` — レート上限が 3 → 10 リクエスト/秒になります（[NCBI アカウント](https://www.ncbi.nlm.nih.gov/account/)から無料で取得）
 - `UNPAYWALL_EMAIL` — `fulltext` の Unpaywall 検索（PMC にない論文の全文探索）が有効になります。自分の連絡先のメールアドレスを設定して下さい。
 - `NCBI_EMAIL` — NCBI への連絡先表明（推奨されているマナー）です。自分の連絡先のメールアドレスを設定して下さい。
+- `OPENALEX_API_KEY` — `related`（関連論文・被引用論文・参考文献）の最後の探索先である OpenAlex 用の API キーです（[OpenAlex](https://openalex.org/settings/api)から無料で取得）。OpenAlex は 2026年2月13日から API キーが必須になりました。未設定でもごく少量の無料枠の範囲では動きますが、それを使い切ると OpenAlex での探索は失敗します。
 
 ## 使い方
 
@@ -122,7 +123,7 @@ Apache License 2.0 — [LICENSE](LICENSE) および [NOTICE](NOTICE) を参照�
 
 # pubmed-research-skill (English)
 
-A high-quality [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview)
+A high-quality [Agent Skill](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)
 for searching, retrieving, and exporting biomedical literature from PubMed.
 
 - Ask it something like *"Find 50 RCTs on ○○ published since 2020, turn them into a
@@ -201,7 +202,7 @@ is optional and is used automatically if present.
 
 ## Configuration (optional)
 
-It works out of the box, but to raise the rate limit or strengthen full-text retrieval,
+It works out of the box, but to raise the rate limit or strengthen full-text and related-article retrieval,
 copy `.env.example` to `.env` and set the values below.
 
 Note: do not hand a copy of this skill to someone else with your `.env` filled in — your
@@ -213,6 +214,11 @@ personal credentials would then be used by others.
   papers not in PMC). Set your own contact email.
 - `NCBI_EMAIL` — a courtesy contact declaration to NCBI (recommended etiquette). Set your
   own contact email.
+- `OPENALEX_API_KEY` — an API key for OpenAlex, the last provider `related` tries for
+  related / citing / referenced articles (free from
+  [OpenAlex](https://openalex.org/settings/api)). OpenAlex has required an API key since
+  February 13, 2026. Without one it still works within a very small free daily budget, but
+  the OpenAlex stage fails once that is spent.
 
 ## Usage
 

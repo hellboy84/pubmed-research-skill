@@ -12,6 +12,11 @@ not PubMed's neighbor algorithm — callers should say so when it answers.
 Works with no PMID are dropped rather than given a synthetic ID. No dependency
 beyond `requests`; requests go through eutils_common so they share the same
 rate limiter and retry/backoff policy.
+
+Since 2026-02-13 OpenAlex expects an API key on every request (free, from
+https://openalex.org/settings/api) and ignores the old `mailto` polite-pool
+parameter. Set OPENALEX_API_KEY in .env; without it only a very small free daily
+budget is available, so this fallback may fail once that is spent.
 """
 
 from __future__ import annotations
@@ -31,11 +36,11 @@ _MAX_OR_VALUES = 50
 
 def _params(extra: Dict[str, Any]) -> Dict[str, Any]:
     params = dict(extra)
-    # Polite-pool identification. Reuses NCBI_EMAIL rather than adding config,
-    # the same way the MCP server reuses its adminEmail.
-    email = load_config().get("NCBI_EMAIL")
-    if email:
-        params["mailto"] = email
+    # OpenAlex authenticates by `api_key` (query parameter). `redact()` in
+    # eutils_common scrubs it from any error text before it is printed.
+    api_key = load_config().get("OPENALEX_API_KEY")
+    if api_key:
+        params["api_key"] = api_key
     return params
 
 

@@ -89,7 +89,7 @@ def _epmc_to_record(hit: Dict[str, Any]) -> Dict[str, Any]:
         "pmcid": pmcid,
         "abstract": hit.get("abstract", ""),
         "pubmedUrl": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/" if pmid else "",
-        "pmcUrl": f"https://www.ncbi.nlm.nih.gov/pmc/articles/{pmcid}/" if pmcid else "",
+        "pmcUrl": f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/" if pmcid else "",
     }
 
 

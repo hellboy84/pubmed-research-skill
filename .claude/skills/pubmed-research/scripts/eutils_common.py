@@ -91,6 +91,9 @@ def load_config() -> Dict[str, str]:
       NCBI_TOOL        - courtesy 'tool' parameter sent to E-utilities.
       NCBI_EMAIL       - courtesy 'email' parameter sent to E-utilities.
       UNPAYWALL_EMAIL  - required to enable the Unpaywall full-text fallback.
+      OPENALEX_API_KEY - optional. Sent as `api_key` to OpenAlex, which has
+                         required a key since 2026-02-13; without one only a
+                         very small free daily budget is available.
     """
     global _CONFIG_CACHE
     if _CONFIG_CACHE is not None:
@@ -101,7 +104,8 @@ def load_config() -> Dict[str, str]:
     if env_file:
         cfg.update(_parse_env_file(env_file))
 
-    for key in ("NCBI_API_KEY", "NCBI_TOOL", "NCBI_EMAIL", "UNPAYWALL_EMAIL"):
+    for key in ("NCBI_API_KEY", "NCBI_TOOL", "NCBI_EMAIL", "UNPAYWALL_EMAIL",
+                "OPENALEX_API_KEY"):
         if os.environ.get(key):
             cfg[key] = os.environ[key]
 
@@ -110,6 +114,7 @@ def load_config() -> Dict[str, str]:
     cfg.setdefault("NCBI_API_KEY", "")
     cfg.setdefault("NCBI_EMAIL", "")
     cfg.setdefault("UNPAYWALL_EMAIL", "")
+    cfg.setdefault("OPENALEX_API_KEY", "")
 
     _CONFIG_CACHE = cfg
     return cfg
@@ -124,8 +129,9 @@ def user_agent() -> str:
 
     The contact is whoever is *running* the skill — never a third party's URL.
     An abuse report about this traffic has to reach the operator, not the author
-    of some project the code was modelled on. Unpaywall and OpenAlex ask for a
-    `mailto:` for exactly this reason; set NCBI_EMAIL in .env to supply one.
+    of some project the code was modelled on. Unpaywall asks for a `mailto:`
+    for exactly this reason; set NCBI_EMAIL in .env to supply one. (OpenAlex
+    now identifies callers by OPENALEX_API_KEY instead.)
     """
     cfg = load_config()
     ua = f"{cfg.get('NCBI_TOOL') or 'pubmed-research-skill'}/{USER_AGENT_VERSION}"
@@ -480,7 +486,7 @@ def redact(text: Any) -> str:
     # Known values first: these catch a leak anywhere in the string, including
     # forms the query-string pattern below would miss (a bare key in a message).
     cfg = load_config()
-    for key in ("NCBI_API_KEY", "NCBI_EMAIL", "UNPAYWALL_EMAIL"):
+    for key in ("NCBI_API_KEY", "NCBI_EMAIL", "UNPAYWALL_EMAIL", "OPENALEX_API_KEY"):
         val = cfg.get(key)
         if not val:
             continue

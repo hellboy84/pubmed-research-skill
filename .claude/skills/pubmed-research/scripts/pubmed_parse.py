@@ -198,7 +198,7 @@ def parse_article(pubmed_article) -> Dict[str, Any]:
         "grants": _extract_grants(article),
         "pubmedUrl": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/" if pmid else "",
         "pmcUrl": (
-            f"https://www.ncbi.nlm.nih.gov/pmc/articles/{ids['pmcid']}/"
+            f"https://pmc.ncbi.nlm.nih.gov/articles/{ids['pmcid']}/"
             if ids["pmcid"]
             else ""
         ),
@@ -318,7 +318,7 @@ def parse_book_article(pubmed_book_article) -> Dict[str, Any]:
         "grants": [],
         "pubmedUrl": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/" if pmid else "",
         "pmcUrl": (
-            f"https://www.ncbi.nlm.nih.gov/pmc/articles/{ids['pmcid']}/"
+            f"https://pmc.ncbi.nlm.nih.gov/articles/{ids['pmcid']}/"
             if ids["pmcid"]
             else ""
         ),

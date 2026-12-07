@@ -15,24 +15,34 @@ your own analysis.
 ## Environment requirement
 
 This skill makes outbound HTTPS calls to `eutils.ncbi.nlm.nih.gov` and companion
-services. It is meant to run **locally** (Claude Code, a terminal, or any coding
-agent with normal network egress). Sandboxes that restrict outbound network
-access to package registries — including the claude.ai code-execution
-container — cannot reach NCBI and will fail with connection/403 errors. If a call
-fails that way, tell the user to run the skill in a local environment.
+services (`pmc.ncbi.nlm.nih.gov`, `www.ebi.ac.uk`, `api.unpaywall.org`,
+`api.openalex.org`, plus publisher hosts for Unpaywall PDFs). It runs wherever
+those hosts are reachable: **locally** (Claude Code, a terminal, or any coding
+agent with normal network egress), or in a sandbox / cloud container whose
+network policy allows them. Many sandboxes and cloud containers limit outbound
+access to package registries by default, and there every call fails with
+connection/403 errors. If a call fails that way, tell the user that the
+environment's network settings must allow these hosts, or that the skill can be
+run in a local environment instead.
 
 ## Setup
 
 1. Install dependencies: `pip install -r requirements.txt` (`requests`, plus
    `pypdf` for extracting text from open-access PDFs in the Unpaywall stage of
    `fulltext`; `lxml` is optional and used automatically if present).
-2. Configuration is optional. To raise the rate limit or enable the Unpaywall
-   full-text fallback, copy `.env.example` to `.env` and fill in values:
+2. Configuration is optional. To raise the rate limit, enable the Unpaywall
+   full-text fallback, or authenticate to OpenAlex, copy `.env.example` to
+   `.env` and fill in values:
    - `NCBI_API_KEY` — raises the limit from 3 to 10 requests/second.
    - `NCBI_EMAIL`, `NCBI_TOOL` — courtesy identification for NCBI.
    - `UNPAYWALL_EMAIL` — enables the third-stage Unpaywall fallback in `fulltext`.
+   - `OPENALEX_API_KEY` — OpenAlex, the last fallback of `related`, has required
+     an API key since 2026-02-13 (free). Without one only a very small daily
+     budget is available, so that stage may fail; if `related` reports an
+     OpenAlex failure and no key is set, suggest the user add one.
 
-   With no `.env` at all, everything still works at 3 req/s. Never hard-code keys
+   With no `.env` at all, everything still works at 3 req/s (the OpenAlex
+   fallback only within its small keyless budget). Never hard-code keys
    in commands or commit `.env` — it is git-ignored for that reason. Pass the key
    through `.env` or the environment, never on the command line: an argument is
    visible to every process on the machine and lands in shell history. The scripts
@@ -153,7 +163,7 @@ ESearch untouched.
   record whatever the article is about, undoing the text terms just OR'd in for
   recall. `--exclude-animals` emits the hedge `NOT (animals[mh] NOT humans[mh])`,
   which removes animal-only work without demanding a MeSH tag from the keepers.
-  On tirzepatide: 2,249 unfiltered → **1,216** with `--species humans` → **2,180**
+  On tirzepatide (measured 2026-07): 2,249 unfiltered → **1,216** with `--species humans` → **2,180**
   with `--exclude-animals`, and the hedge drops exactly the 69 animal-only
   studies. Reach for `--species humans` only when the Humans *tag* is genuinely
   the requirement. `--mesh` carries the same indexing cost, and so does
