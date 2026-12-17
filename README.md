@@ -45,7 +45,7 @@ PMCID・出版タイプ・MeSH 用語・キーワード・抄録・URL です。
 
 1. このフォルダの `.claude/skills/pubmed-research` を、使いたいプロジェクトの
    `.claude/skills/` 配下（または全プロジェクトで使うなら `~/.claude/skills/`）に置きます。(Claude Codeで使用する場合。その他Codex等で使用する場合はその仕様に従えば使用できます。)
-2. 依存パッケージを入れます（Python 3.9 以上）。
+2. 依存パッケージを入れます（Python 3.11 以上）。
 
 ```bash
 pip install -r .claude/skills/pubmed-research/requirements.txt
@@ -53,6 +53,9 @@ pip install -r .claude/skills/pubmed-research/requirements.txt
 
 `requests` と `pypdf`（オープンアクセス PDF からの本文抽出用）が入ります。`lxml` は任意で、
 入っていれば自動的に使われます。
+
+macOS に最初から入っている `python3`（Xcode のコマンドラインツールに付属する 3.9）では、依存パッケージを入れられません。
+`python3 --version` が 3.11 より古いときは、[python.org](https://www.python.org/downloads/) や Homebrew などで新しい Python を入れてください。
 
 ## 設定（任意）
 
@@ -191,7 +194,7 @@ Volume, Issue, Pages, DOI, PMCID, Publication Types, MeSH Terms, Keywords, Abstr
 1. Place `.claude/skills/pubmed-research` from this folder under your project's
    `.claude/skills/` directory (or `~/.claude/skills/` to use it across all projects).
    (This is for Claude Code; for other tools such as Codex, follow their own conventions.)
-2. Install the dependencies (Python 3.9+):
+2. Install the dependencies (Python 3.11+):
 
 ```bash
 pip install -r .claude/skills/pubmed-research/requirements.txt
@@ -199,6 +202,10 @@ pip install -r .claude/skills/pubmed-research/requirements.txt
 
 This installs `requests` and `pypdf` (for extracting text from open-access PDFs). `lxml`
 is optional and is used automatically if present.
+
+The `python3` that ships with macOS (3.9, from the Xcode Command Line Tools) is too old.
+If `python3 --version` shows a version older than 3.11, install a newer Python from
+[python.org](https://www.python.org/downloads/) or Homebrew.
 
 ## Configuration (optional)
 

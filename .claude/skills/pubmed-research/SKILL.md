@@ -27,7 +27,7 @@ run in a local environment instead.
 
 ## Setup
 
-1. Install dependencies: `pip install -r requirements.txt` (`requests`, plus
+1. Install dependencies (Python 3.11+): `pip install -r requirements.txt` (`requests`, plus
    `pypdf` for extracting text from open-access PDFs in the Unpaywall stage of
    `fulltext`; `lxml` is optional and used automatically if present).
 2. Configuration is optional. To raise the rate limit, enable the Unpaywall

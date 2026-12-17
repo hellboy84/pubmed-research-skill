@@ -1,6 +1,6 @@
-# 2.32.4 fixes the known credential-leak issues and still supports Python 3.9
-# (2.33+ requires Python 3.10).
-requests>=2.32.4
+# 2.33.0 fixes every requests advisory published up to 2026-12
+# (it requires Python 3.10+; this skill targets Python 3.11+).
+requests>=2.33.0
 
 # pypdf powers the Unpaywall stage of `fulltext`, which extracts text from
 # open-access PDFs. Without it that stage still returns the PDF/landing URLs,
