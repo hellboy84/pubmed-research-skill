@@ -1,9 +1,12 @@
-requests>=2.28
+# 2.33.0 fixes every requests advisory published up to 2026-12
+# (it requires Python 3.10+; this skill targets Python 3.11+).
+requests>=2.33.0
 
 # pypdf powers the Unpaywall stage of `fulltext`, which extracts text from
 # open-access PDFs. Without it that stage still returns the PDF/landing URLs,
-# but no text.
-pypdf>=4.0
+# but no text. The PDFs come from arbitrary open-access hosts; 6.21.4 fixes
+# every crafted-PDF (denial of service) advisory published up to 2026-12.
+pypdf>=6.21.4
 
 # lxml is optional; if installed it is used automatically for faster, more
 # robust XML parsing. The skill falls back to the stdlib xml.etree otherwise.
